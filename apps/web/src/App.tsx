@@ -10,14 +10,13 @@ function LandingPage() {
     <main className="stadium-bg min-h-screen px-4 py-10">
       <div className="mx-auto max-w-4xl text-center">
         <span className="inline-block rounded-full border border-amber-400/40 bg-amber-500/10 px-4 py-1 text-xs font-semibold tracking-wider text-amber-300 uppercase">
-          Floodlights On • Match Ready
+          VIT CHENNAI • Ready for the game!?
         </span>
         <h1 className="mt-4 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
-          IPL Auction Quiz
+         DITANS IPL Auction Quiz
         </h1>
         <p className="mx-auto mt-3 max-w-xl text-sm text-slate-300 sm:text-base">
-          Live, multiplayer cricket-themed trivia under the floodlights. Enter with your 6-digit
-          match code, pick your unique team name, and race the 30-second clock.
+          Show your IPL knowledge here... Give your best:)
         </p>
 
         <div className="mt-8 flex flex-wrap justify-center gap-4">
