@@ -37,23 +37,23 @@ function LandingPage() {
         <section className="mt-12 grid gap-4 sm:grid-cols-3">
           <div className="rounded-2xl border border-slate-800/80 bg-slate-900/75 p-5 text-left">
             <p className="text-xs font-bold text-amber-400 uppercase">1,000 Base + Speed</p>
-            <h2 className="mt-1 text-base font-bold text-white">Fast Finger Scoring</h2>
+            <h2 className="mt-1 text-base font-bold text-white">Fast and Furious</h2>
             <p className="mt-1 text-xs text-slate-400">
-              1,000 base points plus up to 500 speed bonus, streaks, and 2× Powerplay rounds.
+              1,000 per question and bonuses for your speed..
             </p>
           </div>
           <div className="rounded-2xl border border-slate-800/80 bg-slate-900/75 p-5 text-left">
-            <p className="text-xs font-bold text-emerald-400 uppercase">Zero-Lag Flow</p>
-            <h2 className="mt-1 text-base font-bold text-white">Auto-Advance Arena</h2>
+            <p className="text-xs font-bold text-emerald-400 uppercase">See where you stand</p>
+            <h2 className="mt-1 text-base font-bold text-white">Answers and Leaderboards right away</h2>
             <p className="mt-1 text-xs text-slate-400">
-              Automatically locks, reveals, shows live standings, and moves to the next question.
+              Automatically locks, reveals, shows youlive standings
             </p>
           </div>
           <div className="rounded-2xl border border-slate-800/80 bg-slate-900/75 p-5 text-left">
             <p className="text-xs font-bold text-sky-400 uppercase">Fair Team Quiz</p>
-            <h2 className="mt-1 text-base font-bold text-white">1-Device Team + 2nd Chance</h2>
+            <h2 className="mt-1 text-base font-bold text-white"> 2nd Chance</h2>
             <p className="mt-1 text-xs text-slate-400">
-              1 device per team (up to 4 members) plus an optional 50% Right to Match retry for misclicks.
+ An optional 50% Right to Match retry for misclicks.
             </p>
           </div>
         </section>
