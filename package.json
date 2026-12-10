@@ -1,0 +1,30 @@
+{
+  "name": "ipl-auction-quiz",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm --parallel --filter @ipl-quiz/server --filter @ipl-quiz/web dev",
+    "build": "pnpm --filter @ipl-quiz/shared build && pnpm --filter @ipl-quiz/server build && pnpm --filter @ipl-quiz/web build",
+    "lint": "eslint .",
+    "typecheck": "pnpm --filter @ipl-quiz/shared typecheck && pnpm --filter @ipl-quiz/server typecheck && pnpm --filter @ipl-quiz/web typecheck",
+    "test": "pnpm --filter @ipl-quiz/shared test && pnpm --filter @ipl-quiz/server test && pnpm --filter @ipl-quiz/web test",
+    "db:generate": "pnpm --filter @ipl-quiz/server db:generate",
+    "db:migrate": "pnpm --filter @ipl-quiz/server db:migrate",
+    "db:seed": "pnpm --filter @ipl-quiz/server db:seed",
+    "e2e": "playwright test -c e2e/playwright.config.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.24.0",
+    "@playwright/test": "^1.51.1",
+    "eslint": "^9.24.0",
+    "prettier": "^3.5.3",
+    "socket.io-client": "^4.8.1",
+    "typescript": "^5.8.2",
+    "typescript-eslint": "^8.29.0"
+  },
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=9.0.0"
+  }
+}

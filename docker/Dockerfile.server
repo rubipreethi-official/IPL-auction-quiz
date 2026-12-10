@@ -1,0 +1,35 @@
+FROM node:22-alpine AS base
+RUN corepack enable && corepack prepare pnpm@12.26.0 --activate
+WORKDIR /app
+
+COPY pnpm-workspace.yaml package.json tsconfig.base.json ./
+COPY packages/shared/package.json ./packages/shared/
+COPY apps/server/package.json ./apps/server/
+RUN pnpm install --filter @ipl-quiz/shared --filter @ipl-quiz/server --frozen-lockfile || pnpm install --filter @ipl-quiz/shared --filter @ipl-quiz/server
+
+COPY packages/shared ./packages/shared
+COPY apps/server ./apps/server
+
+RUN pnpm --filter @ipl-quiz/shared build
+RUN pnpm --filter @ipl-quiz/server db:generate
+RUN pnpm --filter @ipl-quiz/server build
+
+FROM node:22-alpine AS runner
+WORKDIR /app
+ENV NODE_ENV=production
+
+COPY --from=base /app/node_modules ./node_modules
+COPY --from=base /app/packages/shared/package.json ./packages/shared/package.json
+COPY --from=base /app/packages/shared/dist ./packages/shared/dist
+COPY --from=base /app/apps/server/package.json ./apps/server/package.json
+COPY --from=base /app/apps/server/node_modules ./apps/server/node_modules
+COPY --from=base /app/apps/server/dist ./apps/server/dist
+COPY --from=base /app/apps/server/src/generated ./apps/server/dist/generated
+COPY --from=base /app/apps/server/prisma ./apps/server/prisma
+COPY --from=base /app/apps/server/prisma.config.ts ./apps/server/prisma.config.ts
+COPY docker/server-entrypoint.sh /app/apps/server/entrypoint.sh
+RUN chmod +x /app/apps/server/entrypoint.sh
+
+WORKDIR /app/apps/server
+EXPOSE 4000
+CMD ["sh", "./entrypoint.sh"]

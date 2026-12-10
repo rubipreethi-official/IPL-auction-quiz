@@ -1,0 +1,154 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/client"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum QuestionType {
+  MCQ
+  TRUE_FALSE
+  GUESS_PRICE
+  IMAGE
+}
+
+enum MatchStatus {
+  LOBBY
+  QUESTION_COUNTDOWN
+  ANSWERING
+  LOCKED
+  REVEAL
+  LEADERBOARD
+  PAUSED
+  FINAL_PODIUM
+  ENDED
+}
+
+model Admin {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+  quizzes      Quiz[]
+}
+
+model Quiz {
+  id          String     @id @default(uuid())
+  title       String
+  description String     @default("")
+  createdById String
+  createdBy   Admin      @relation(fields: [createdById], references: [id], onDelete: Restrict)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+  questions   Question[]
+  matches     Match[]
+
+  @@index([createdById])
+}
+
+model Question {
+  id            String       @id @default(uuid())
+  quizId        String
+  quiz          Quiz         @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  orderIndex    Int
+  type          QuestionType
+  prompt        String
+  imageUrl      String?
+  options       Json
+  correctAnswer Json
+  durationSec   Int          @default(30)
+  basePoints    Int          @default(1000)
+  isPowerplay   Boolean      @default(false)
+  explanation   String       @default("")
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+  answers       Answer[]
+
+  @@index([quizId, orderIndex])
+}
+
+model Match {
+  id                 String      @id @default(uuid())
+  quizId             String
+  quiz               Quiz        @relation(fields: [quizId], references: [id], onDelete: Restrict)
+  code               String
+  status             MatchStatus @default(LOBBY)
+  settings           Json
+  currentQuestionIdx Int         @default(0)
+  createdAt          DateTime    @default(now())
+  startedAt          DateTime?
+  endedAt            DateTime?
+  teams              Team[]
+  players            Player[]
+  answers            Answer[]
+
+  @@index([code, status])
+  @@index([quizId])
+}
+
+model Team {
+  id             String   @id @default(uuid())
+  matchId        String
+  match          Match    @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  name           String
+  normalizedName String
+  joinCode       String
+  badgeId        String
+  createdAt      DateTime @default(now())
+  players        Player[]
+
+  @@unique([matchId, normalizedName])
+  @@unique([matchId, joinCode])
+  @@index([matchId])
+}
+
+model Player {
+  id              String   @id @default(uuid())
+  matchId         String
+  match           Match    @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  teamDbId        String?
+  team            Team?    @relation(fields: [teamDbId], references: [id], onDelete: SetNull)
+  rollNumber      String
+  college         String   @default("")
+  name            String
+  teamId          String
+  teamName        String   @default("")
+  teamMembers     Json     @default("[]")
+  avatarId        String
+  purseRemaining  Int      @default(1000)
+  powerUpsUsed    Json     @default("[]")
+  totalScore      Int      @default(0)
+  totalResponseMs Int      @default(0)
+  currentStreak   Int      @default(0)
+  bestStreak      Int      @default(0)
+  sessionVersion  Int      @default(1)
+  kicked          Boolean  @default(false)
+  createdAt       DateTime @default(now())
+  answers         Answer[]
+
+  @@unique([matchId, rollNumber, college])
+  @@index([matchId, totalScore])
+}
+
+model Answer {
+  id             String   @id @default(uuid())
+  matchId        String
+  match          Match    @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  playerId       String
+  player         Player   @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  questionId     String
+  question       Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  selectedAnswer Json
+  attemptNumber  Int      @default(1)
+  bidAmount      Int      @default(0)
+  powerUpUsed    String?
+  isCorrect      Boolean
+  pointsAwarded  Int
+  responseTimeMs Int
+  answeredAt     DateTime @default(now())
+
+  @@unique([matchId, playerId, questionId, attemptNumber])
+  @@index([matchId, questionId])
+}

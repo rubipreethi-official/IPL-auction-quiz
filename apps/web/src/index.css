@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+:root {
+  --stadium-navy: #050918;
+  --stadium-indigo: #0c1633;
+  --pitch-green: #15803d;
+  --floodlight-gold: #f59e0b;
+}
+
+.stadium-bg {
+  background-color: var(--stadium-navy);
+  background-image:
+    radial-gradient(circle at 12% 0%, rgba(245, 158, 11, 0.22), transparent 36%),
+    radial-gradient(circle at 88% 0%, rgba(56, 189, 248, 0.2), transparent 36%),
+    radial-gradient(ellipse at 50% 100%, rgba(22, 163, 74, 0.24), transparent 55%),
+    linear-gradient(180deg, #050918 0%, #0b1530 55%, #071915 100%);
+}
+
+.pitch-stripes {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(22, 163, 74, 0.08) 0px,
+    rgba(22, 163, 74, 0.08) 28px,
+    rgba(16, 185, 129, 0.03) 28px,
+    rgba(16, 185, 129, 0.03) 56px
+  );
+}
+
+@keyframes scoreboardFlip {
+  0% {
+    transform: rotateX(75deg) scale(0.95);
+    opacity: 0.4;
+  }
+  100% {
+    transform: rotateX(0deg) scale(1);
+    opacity: 1;
+  }
+}
+
+.scoreboard-flip {
+  animation: scoreboardFlip 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

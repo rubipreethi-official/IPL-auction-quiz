@@ -1,0 +1,50 @@
+# Render Blueprint: 1 Node Web Service (API + built React SPA) + Managed Postgres + Render Key Value (Redis)
+# Note: Do NOT put `docker compose up`, `pnpm db:migrate -- --name init`, or `pnpm dev` on Render.
+services:
+  - type: web
+    name: ipl-auction-quiz
+    runtime: node
+    plan: starter # Recommended over free for live events (no cold sleep, reliable WebSockets)
+    buildCommand: corepack enable && pnpm install --frozen-lockfile --prod=false && pnpm db:generate && pnpm build
+    startCommand: pnpm --filter @ipl-quiz/server exec prisma db push --accept-data-loss=false && pnpm db:seed && pnpm --filter @ipl-quiz/server start
+    healthCheckPath: /ready
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: PLAYER_TOKEN_SECRET
+        generateValue: true
+      - key: SEED_ADMIN_EMAIL
+        value: admin@iplquiz.local
+      - key: SEED_ADMIN_PASSWORD
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false # Set to your Render URL, e.g. https://ipl-auction-quiz.onrender.com
+      - key: GEMINI_API_KEY
+        sync: false # Optional: enables AI extraction for Word (.docx) & PDF (.pdf) question imports
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      - key: DATABASE_URL
+        fromDatabase:
+          name: ipl-quiz-db
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          type: keyvalue
+          name: ipl-quiz-redis
+          property: connectionString
+
+  - type: keyvalue
+    name: ipl-quiz-redis
+    plan: starter
+    maxmemoryPolicy: noeviction # Keep AOF/match state intact without evicting keys
+    ipAllowList: []
+
+databases:
+  - name: ipl-quiz-db
+    plan: basic-256mb
+    databaseName: ipl_auction_quiz
+    user: iplquiz
