@@ -154,6 +154,9 @@ export function createAnswerStreamQueue(
         pipeline.xadd(ANSWER_STREAM_KEY, "*", "payload", JSON.stringify(chunk));
       }
       await pipeline.exec();
+      if (running) {
+        void drainAllOnce();
+      }
     },
 
     async startWorker() {
@@ -164,7 +167,7 @@ export function createAnswerStreamQueue(
         if (running) {
           void drainAllOnce();
         }
-      }, 300);
+      }, 15_000);
     },
 
     async flushAndStop() {

@@ -13,6 +13,7 @@ export function createRedisContext(redisUrl: string): RedisContext {
     maxRetriesPerRequest: 3,
     enableReadyCheck: true,
     lazyConnect: false,
+    ...(redisUrl.startsWith("rediss://") ? { tls: {} } : {}),
   });
 
   const pubClient = client.duplicate();
