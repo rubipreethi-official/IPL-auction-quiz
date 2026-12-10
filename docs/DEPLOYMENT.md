@@ -7,7 +7,7 @@ A `render.yaml` Blueprint is included at the repository root. **Do not** run `do
 ### Exact Render Commands
 - **Build Command:**
   ```bash
-  corepack enable && pnpm install --frozen-lockfile --prod=false && pnpm db:generate && pnpm build
+  pnpm install --frozen-lockfile --prod=false && pnpm db:generate && pnpm build
   ```
 - **Start Command:**
   ```bash

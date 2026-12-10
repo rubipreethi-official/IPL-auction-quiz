@@ -5,7 +5,7 @@ services:
     name: ipl-auction-quiz
     runtime: node
     plan: starter # Recommended over free for live events (no cold sleep, reliable WebSockets)
-    buildCommand: corepack enable && pnpm install --frozen-lockfile --prod=false && pnpm db:generate && pnpm build
+    buildCommand: pnpm install --frozen-lockfile --prod=false && pnpm db:generate && pnpm build
     startCommand: pnpm --filter @ipl-quiz/server exec prisma db push --accept-data-loss=false && pnpm db:seed && pnpm --filter @ipl-quiz/server start
     healthCheckPath: /ready
     envVars:
